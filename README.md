@@ -1,12 +1,50 @@
 # 🌫️ India Air Quality Analysis & Prediction
 
-A data science project analyzing air pollution levels across Indian states and cities using real monitoring station data. The project performs exploratory data analysis (EDA), visualizes pollution patterns, and builds a machine learning model to predict average pollutant levels.
+> A data science project analyzing air pollution levels across Indian states and cities using real monitoring station data. Performs EDA, visualizes pollution patterns, and builds a machine learning model to predict average pollutant levels.
+
+![Python](https://img.shields.io/badge/Python-3.x-blue?style=flat&logo=python)
+![pandas](https://img.shields.io/badge/pandas-Data%20Analysis-green?style=flat&logo=pandas)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-ML-orange?style=flat&logo=scikit-learn)
+![License](https://img.shields.io/badge/License-MIT-yellow?style=flat)
+
+---
+
+## 📌 Table of Contents
+
+- [Overview](#overview)
+- [Dataset](#dataset)
+- [Features](#features)
+- [Visualizations](#visualizations)
+- [Machine Learning Model](#machine-learning-model)
+- [Tech Stack](#tech-stack)
+- [Getting Started](#getting-started)
+- [Project Structure](#project-structure)
+- [Key Insights](#key-insights)
+- [Acknowledgements](#acknowledgements)
+- [License](#license)
+
+---
+
+## 🔎 Overview
+
+Air pollution is one of the most critical environmental challenges in India. This project uses real-world data from pollution monitoring stations across Indian states to:
+
+- Analyze the distribution and trends of various pollutants
+- Classify pollution levels into categories (Low, Moderate, High, Severe)
+- Identify the most polluted states
+- Build a regression model to predict average pollutant concentration
 
 ---
 
 ## 📊 Dataset
 
-The dataset contains air quality readings from pollution monitoring stations across India, with the following key columns:
+The dataset contains air quality readings from pollution monitoring stations across India (sourced from boards like APPCB, PCBA, APSPCB, etc.).
+
+### Sample Data Preview
+
+![Dataset Preview](images/dataset.png)
+
+### Columns
 
 | Column | Description |
 |---|---|
@@ -36,66 +74,100 @@ The dataset contains air quality readings from pollution monitoring stations acr
 
 ## 📈 Visualizations
 
-### Distribution Dashboard
-Histograms with mean and median markers for `pollutant_min`, `pollutant_max`, `pollutant_avg`, and `pollution_range` — all showing right-skewed distributions typical of environmental data.
+### 📉 Distribution Dashboard
+Histograms with mean (red dashed) and median (blue dashed) markers for `pollutant_min`, `pollutant_max`, `pollutant_avg`, and `pollution_range` — all showing right-skewed distributions typical of environmental data.
 
-### Correlation Heatmap
-Shows strong correlations between `pollutant_max` and `pollutant_avg` (0.9), and between `pollution_range` and `pollutant_max` (0.96).
-
-### Pollution Outliers
-Box plot of `pollutant_avg` revealing significant high-end outliers beyond 150+.
-
-### Range vs Avg & Min vs Avg
-Scatter plots showing linear relationships between pollution range/min values and the average pollutant level.
-
-### Top Polluted States
-Bar chart of the 5 most polluted Indian states:
-1. Delhi
-2. Himachal Pradesh
-3. Madhya Pradesh
-4. Uttar Pradesh
-5. Rajasthan
-
-### Pollution Levels Distribution
-Count of readings across pollution categories — majority fall in the **Low** category, with a notable **Moderate** spike.
-
-### Actual vs Predicted
-Scatter plot comparing model predictions against actual values, with a near-diagonal trend indicating good model fit.
+![Distribution Dashboard](images/distribution_dashboard.png)
 
 ---
 
-## 🤖 Machine Learning Model
+### 🔥 Correlation Heatmap & Pollution Outliers
+- **Heatmap** reveals strong correlations: `pollutant_max` ↔ `pollutant_avg` = **0.90**, `pollution_range` ↔ `pollutant_max` = **0.96**
+- **Box plot** of `pollutant_avg` exposes significant high-end outliers beyond 150+
 
-- **Target Variable:** `pollutant_avg`
-- **Features Used:** `latitude`, `longitude`, `pollutant_min`, `pollutant_max`, `pollution_range`
-- **Model:** Regression (linear/ensemble — see source code)
-- **Evaluation:** Actual vs Predicted scatter plot shows strong predictive performance
+![Correlation Heatmap and Outliers](images/correlation_outliers.png)
+
+---
+
+### 📐 Range vs Avg & Min vs Avg
+Scatter plots confirming strong linear relationships between `pollution_range` / `pollutant_min` and the target variable `pollutant_avg`.
+
+![Range vs Avg and Min vs Avg](images/scatter_plots.png)
+
+---
+
+### 🏙️ Top Polluted States & Pollution Levels
+- **Bar chart** ranks the 5 most polluted states: Delhi → Himachal Pradesh → Madhya Pradesh → Uttar Pradesh → Rajasthan
+- **Pollution level distribution**: majority of readings fall in the **Low** category; a notable **Moderate** group also exists
+
+![Top Polluted States and Pollution Levels](images/states_levels.png)
+
+---
+
+### 🤖 Actual vs Predicted
+The model's predictions closely follow the ideal diagonal — demonstrating strong regression performance across the full pollution range.
+
+![Actual vs Predicted](images/actual_vs_predicted.png)
+
+---
+
+## 🧠 Machine Learning Model
+
+| Component | Detail |
+|---|---|
+| **Target Variable** | `pollutant_avg` |
+| **Features Used** | `latitude`, `longitude`, `pollutant_min`, `pollutant_max`, `pollution_range` |
+| **Model Type** | Regression |
+| **Evaluation** | Actual vs Predicted scatter plot — near-diagonal alignment |
 
 ---
 
 ## 🛠️ Tech Stack
 
-- **Python 3.x**
-- **pandas** — data loading and manipulation
-- **numpy** — numerical operations
-- **matplotlib** — base plotting
-- **seaborn** — statistical visualizations
-- **scikit-learn** — machine learning model and evaluation
+| Library | Purpose |
+|---|---|
+| `pandas` | Data loading and manipulation |
+| `numpy` | Numerical operations |
+| `matplotlib` | Base plotting |
+| `seaborn` | Statistical visualizations |
+| `scikit-learn` | Machine learning model and evaluation |
+
+---
+
+## 🚀 Getting Started
+
+### 1. Clone the repository
+```bash
+git clone https://github.com/priya1122a/python-project.git
+cd python-project
+```
+
+### 2. Install dependencies
+```bash
+pip install pandas numpy matplotlib seaborn scikit-learn
+```
+
+### 3. Run the project
+```bash
+python ProjectFinal375.py
+```
 
 ---
 
 
 
+> 💡 **To display images in the README:** create an `images/` folder in your repo and upload the 6 plot screenshots with the filenames listed above.
 
 ---
 
-## 📌 Key Insights
+## 💡 Key Insights
 
-- **Delhi** is consistently the most polluted state in the dataset.
-- **PM10 and PM2.5** are the most commonly measured pollutants.
-- Pollution readings are heavily right-skewed — most stations record low values, but extreme outliers exist.
-- `pollutant_max` is the strongest predictor of `pollutant_avg` (correlation: 0.90).
-- The ML model generalizes well across the pollution range, as evidenced by the near-linear Actual vs Predicted plot.
+- 🏙️ **Delhi** is consistently the most polluted state in the dataset.
+- 🌫️ **PM10 and PM2.5** are the most commonly measured pollutants.
+- 📊 Pollution readings are **heavily right-skewed** — most stations record low values, but extreme outliers exist.
+- 🔗 `pollutant_max` is the **strongest predictor** of `pollutant_avg` (correlation: **0.90**).
+- ✅ The ML model **generalizes well** across the pollution range, as evidenced by the near-linear Actual vs Predicted plot.
+- 📉 The mean consistently exceeds the median across all features — confirming positive skew driven by pollution spikes.
 
 ---
 
