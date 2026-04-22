@@ -84,38 +84,8 @@ Scatter plot comparing model predictions against actual values, with a near-diag
 
 ---
 
-## 🚀 Getting Started
 
-### 1. Clone the repository
-```bash
-git clone https://github.com/your-username/india-air-quality-analysis.git
-cd india-air-quality-analysis
-```
 
-### 2. Install dependencies
-```bash
-pip install pandas numpy matplotlib seaborn scikit-learn
-```
-
-### 3. Run the project
-```bash
-python ProjectFinal375.py
-```
-
----
-
-## 📁 Project Structure
-
-```
-india-air-quality-analysis/
-│
-├── ProjectFinal375.py       # Main analysis and ML script
-├── data/
-│   └── air_quality.csv      # Dataset (add your dataset here)
-├── outputs/
-│   └── *.png                # Generated plots
-└── README.md
-```
 
 ---
 
@@ -136,6 +106,3 @@ india-air-quality-analysis/
 
 ---
 
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE).
